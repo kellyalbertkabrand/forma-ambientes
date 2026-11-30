@@ -1,0 +1,8 @@
+/* Forma | Ambientes Personalizados: tokens de marca */
+:root {
+  --forma-preto: #000000;
+  --forma-creme: #F5F1E5;
+
+  --forma-fundo: var(--forma-creme);
+  --forma-texto: var(--forma-preto);
+}
