@@ -31,7 +31,7 @@
 
   /* Hero */
   .hero { position: relative; height: 100vh; min-height: 640px; color: var(--creme); display: flex; align-items: flex-end; }
-  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.45) 100%); }
   .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 96px; }
   .hero h1 { font-size: clamp(40px, 5.6vw, 84px); font-weight: 300; line-height: 1.04; letter-spacing: -.01em; margin: 22px 0 40px; }
@@ -130,7 +130,11 @@
 </header>
 
 <section class="hero" style="padding:0">
-  <img src="../fotos/cozinha-verde-ilha-mesa.jpg" alt="Cozinha planejada Forma">
+  <!-- Vídeo em loop, como no site do Fasano. Trocar assets/hero-loop.mp4 pelo vídeo real da Forma quando houver. -->
+  <video autoplay muted loop playsinline poster="../fotos/cozinha-verde-ilha-mesa.jpg">
+    <source src="assets/hero-loop.webm" type="video/webm">
+    <source src="assets/hero-loop.mp4" type="video/mp4">
+  </video>
   <div class="wrap">
     <p class="eyebrow">Indústria moveleira de alto padrão · Primavera do Leste/MT</p>
     <h1>Excelência que se vê.<br>Cuidado que se sente.</h1>

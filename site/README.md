@@ -8,7 +8,7 @@ Referência de linguagem: Fasano (fotografia em tela cheia, tipografia fina, mui
 
 ## Seções
 
-1. **Hero em tela cheia:** foto de ambiente, "Excelência que se vê. Cuidado que se sente.", botões "Traga seu projeto" e "Ver projetos"
+1. **Hero em tela cheia com vídeo em loop** (`assets/hero-loop.webm` e `.mp4`, 18 s, feito com as fotos da Forma; trocar pelo vídeo real quando houver), "Excelência que se vê. Cuidado que se sente.", botões "Traga seu projeto" e "Ver projetos"
 2. **A Forma:** símbolo em contorno e um texto curto de apresentação
 3. **Projetos:** grade com um destaque grande e dois menores (residencial, detalhe, comercial)
 4. **Indústria:** foto do showroom e texto sobre a estrutura própria, com o botão "Agende uma visita"
