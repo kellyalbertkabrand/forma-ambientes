@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma Ambientes Personalizados</title>
+<!-- Fonte provisória da simulação. Trocar pela tipografia oficial quando for definida. -->
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --preto: #000000; --creme: #F5F1E5; --grafite: #141412; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--creme); color: var(--preto); font-family: 'Jost', system-ui, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .eyebrow { font-size: 11px; letter-spacing: .32em; text-transform: uppercase; font-weight: 400; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 30px; border: 1px solid currentColor; border-radius: 2px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; transition: background .25s, color .25s; }
+  .btn.cheio { background: var(--creme); color: var(--preto); border-color: var(--creme); }
+  .btn.preto { background: var(--preto); color: var(--creme); border-color: var(--preto); }
+  .btn:hover { opacity: .85; }
+
+  /* Cabeçalho */
+  header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; color: var(--creme); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 104px; }
+  header .logo img { height: 46px; }
+  nav { display: flex; gap: 40px; }
+  nav a { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; font-weight: 400; }
+  header .btn { height: 44px; padding: 0 22px; font-size: 11px; }
+  .menu-mob { display: none; width: 28px; height: 14px; border-top: 1px solid var(--creme); border-bottom: 1px solid var(--creme); }
+
+  /* Hero */
+  .hero { position: relative; height: 100vh; min-height: 640px; color: var(--creme); display: flex; align-items: flex-end; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.45) 100%); }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 96px; }
+  .hero h1 { font-size: clamp(40px, 5.6vw, 84px); font-weight: 300; line-height: 1.04; letter-spacing: -.01em; margin: 22px 0 40px; }
+  .hero .acoes { display: flex; gap: 14px; flex-wrap: wrap; }
+  .rolar { position: absolute; right: 48px; bottom: 96px; z-index: 1; writing-mode: vertical-rl; }
+
+  /* Seções */
+  section { padding: 140px 0; }
+  .intro { text-align: center; }
+  .intro .simbolo { width: 54px; margin: 0 auto 40px; }
+  .intro p.grande { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.45; max-width: 860px; margin: 26px auto 0; }
+
+  .cabeca { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; gap: 24px; }
+  .cabeca h2 { font-size: clamp(32px, 3.6vw, 52px); font-weight: 300; margin-top: 16px; }
+  .link { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; border-bottom: 1px solid; padding-bottom: 6px; white-space: nowrap; }
+
+  .projetos { padding-top: 0; }
+  .grade { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: 760px; }
+  .grade a { position: relative; overflow: hidden; color: var(--creme); }
+  .grade a:first-child { grid-row: span 2; }
+  .grade img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  .grade a:hover img { transform: scale(1.03); }
+  .grade a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), transparent 50%); }
+  .grade span { position: absolute; left: 28px; bottom: 26px; z-index: 1; font-size: 20px; }
+  .grade span small { display: block; margin-bottom: 6px; }
+
+  .industria { background: var(--grafite); color: var(--creme); padding: 0; }
+  .industria .lado { display: grid; grid-template-columns: 1fr 1fr; min-height: 720px; }
+  .industria .foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .industria .texto { padding: 120px 96px; display: flex; flex-direction: column; justify-content: center; }
+  .industria h2 { font-size: clamp(32px, 3.6vw, 52px); font-weight: 300; margin: 18px 0 28px; line-height: 1.1; }
+  .industria p { font-size: 18px; line-height: 1.7; opacity: .85; max-width: 460px; margin-bottom: 44px; }
+
+  .pilares .tres { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--preto); }
+  .pilares .tres div { padding: 48px 40px 0 0; }
+  .pilares .tres div + div { padding-left: 40px; border-left: 1px solid rgba(0,0,0,.18); }
+  .pilares .num { font-size: 13px; letter-spacing: .2em; }
+  .pilares h3 { font-size: 30px; font-weight: 300; margin: 22px 0 14px; }
+  .pilares p { font-size: 16px; line-height: 1.7; opacity: .8; }
+
+  .frase { position: relative; color: var(--creme); text-align: center; padding: 180px 0; overflow: hidden; }
+  .frase img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(6px); transform: scale(1.06); }
+  .frase::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.68); }
+  .frase .wrap { position: relative; z-index: 1; }
+  .frase blockquote { font-size: clamp(28px, 3.4vw, 48px); line-height: 1.3; max-width: 900px; margin: 0 auto; }
+
+  .cta { text-align: center; }
+  .cta h2 { font-size: clamp(36px, 4.4vw, 64px); font-weight: 300; margin: 22px 0 18px; }
+  .cta p { font-size: 18px; opacity: .8; margin-bottom: 44px; }
+  .cta .acoes { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer { background: var(--preto); color: var(--creme); padding: 96px 0 40px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  footer .logo img { width: 180px; }
+  footer h4 { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; font-weight: 400; opacity: .6; margin-bottom: 20px; }
+  footer li { list-style: none; font-size: 15px; line-height: 2.1; }
+  footer .base { margin-top: 80px; padding-top: 28px; border-top: 1px solid rgba(245,241,229,.15); display: flex; justify-content: space-between; font-size: 12px; opacity: .55; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 20px; }
+    nav, header .btn { display: none; }
+    .menu-mob { display: block; }
+    header .wrap { height: 80px; }
+    header .logo img { height: 34px; }
+    .hero .wrap { padding-bottom: 64px; }
+    .rolar { display: none; }
+    section { padding: 96px 0; }
+    .cabeca { flex-direction: column; align-items: flex-start; }
+    .grade { grid-template-columns: 1fr; grid-template-rows: 420px 260px 260px; height: auto; }
+    .grade a:first-child { grid-row: auto; }
+    .industria .lado { grid-template-columns: 1fr; }
+    .industria .foto { height: 380px; }
+    .industria .texto { padding: 72px 20px; }
+    .pilares .tres { grid-template-columns: 1fr; }
+    .pilares .tres div, .pilares .tres div + div { padding: 36px 0; border-left: 0; border-bottom: 1px solid rgba(0,0,0,.18); }
+    .frase { padding: 120px 0; }
+    footer .cols { grid-template-columns: 1fr 1fr; }
+    footer .base { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="../logos/principal/forma-horizontal-creme-simbolo-solido.png" alt="Forma Ambientes Personalizados"></a>
+    <nav>
+      <a href="#forma">A Forma</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#industria">Indústria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn" href="#contato">Traga seu projeto</a>
+    <span class="menu-mob" aria-label="Menu"></span>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <img src="../fotos/cozinha-verde-ilha-mesa.jpg" alt="Cozinha planejada Forma">
+  <div class="wrap">
+    <p class="eyebrow">Indústria moveleira de alto padrão · Primavera do Leste/MT</p>
+    <h1>Excelência que se vê.<br>Cuidado que se sente.</h1>
+    <div class="acoes">
+      <a class="btn cheio" href="#contato">Traga seu projeto</a>
+      <a class="btn" href="#projetos">Ver projetos</a>
+    </div>
+  </div>
+  <span class="eyebrow rolar">Role</span>
+</section>
+
+<section class="intro" id="forma">
+  <div class="wrap">
+    <img class="simbolo" src="../logos/simbolo/simbolo-contorno-preto.png" alt="">
+    <p class="eyebrow">A Forma</p>
+    <p class="grande">Cada ambiente nasce de um projeto e ganha forma na nossa indústria. Personalização, sofisticação e tecnologia em cada detalhe, do primeiro traço à entrega.</p>
+  </div>
+</section>
+
+<section class="projetos" id="projetos">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><p class="eyebrow">Portfólio</p><h2>Projetos</h2></div>
+      <a class="link" href="#">Ver todos os projetos</a>
+    </div>
+    <div class="grade">
+      <a href="#"><img src="../fotos/cozinha-verde-ilha-mesa.jpg" alt=""><span><small class="eyebrow">Residencial</small>Cozinha com ilha e mesa integrada</span></a>
+      <a href="#"><img src="../fotos/cozinha-verde-detalhe-puxadores.jpg" alt=""><span><small class="eyebrow">Detalhe</small>Acabamento e iluminação</span></a>
+      <a href="#"><img src="../fotos/balcao-comercial-curvo.jpg" alt="" style="object-position:center 60%"><span><small class="eyebrow">Comercial</small>Balcão curvo sob medida</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="industria" id="industria">
+  <div class="lado">
+    <div class="foto"><img src="../fotos/showroom-forma-painel-iluminado.jpg" alt="Showroom Forma"></div>
+    <div class="texto">
+      <p class="eyebrow">Indústria</p>
+      <h2>Nossa estrutura, do projeto à produção.</h2>
+      <p>Uma indústria própria em Primavera do Leste, com tecnologia e equipe dedicadas a transformar cada projeto em um ambiente único.</p>
+      <div><a class="btn" href="#contato">Agende uma visita</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="pilares">
+  <div class="wrap">
+    <div class="cabeca"><div><p class="eyebrow">Por que a Forma</p></div></div>
+    <div class="tres">
+      <div><p class="num">01</p><h3>Personalização</h3><p>Cada peça é pensada para o seu espaço, a sua rotina e o seu jeito de viver.</p></div>
+      <div><p class="num">02</p><h3>Sofisticação</h3><p>Materiais, acabamentos e iluminação escolhidos para um resultado de alto padrão.</p></div>
+      <div><p class="num">03</p><h3>Tecnologia</h3><p>Produção industrial com precisão em cada corte, encaixe e detalhe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="frase">
+  <img src="../fotos/cozinha-verde-detalhe-puxadores.jpg" alt="">
+  <div class="wrap">
+    <blockquote>“Somos movidos pela paixão de criar e planejar cada etapa do seu sonho.”</blockquote>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2>Traga seu projeto para a FORMA</h2>
+    <p>Converse com um consultor e comece a planejar o seu ambiente.</p>
+    <div class="acoes">
+      <a class="btn preto" href="#">Falar no WhatsApp</a>
+      <a class="btn" href="#">Agendar visita ao showroom</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="logo"><img src="../logos/principal/forma-vertical-creme.png" alt="Forma"></div>
+      <div><h4>Navegue</h4><ul><li>A Forma</li><li>Projetos</li><li>Indústria</li><li>Trabalhe conosco</li></ul></div>
+      <div><h4>Contato</h4><ul><li>WhatsApp</li><li>E-mail</li><li>Primavera do Leste/MT</li></ul></div>
+      <div><h4>Siga</h4><ul><li>@ambienteforma</li></ul></div>
+    </div>
+    <div class="base"><span>© FORMA Ambientes Personalizados</span><span>Indústria moveleira de alto padrão</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
