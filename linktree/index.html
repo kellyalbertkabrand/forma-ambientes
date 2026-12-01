@@ -14,12 +14,13 @@
     font-family: 'Jost', system-ui, sans-serif; font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
-  .page { max-width: 480px; margin: 0 auto; padding: 56px 24px 40px; text-align: center; }
+  .page { max-width: 480px; margin: 0 auto; padding: 40px 24px 40px; text-align: center; }
+  .topo { background: #1a1a17 url(assets/topo-fundo.jpg) center / cover; padding: 72px 24px 64px; }
+  .topo img { display: block; width: 56%; max-width: 250px; margin: 0 auto; }
 
-  .avatar { width: 150px; height: 150px; border-radius: 50%; display: block; margin: 0 auto 6px; }
   .logo { width: 210px; display: block; margin: 0 auto; }
   .assinatura {
-    margin-top: 22px; font-size: 15px; font-weight: 300; line-height: 1.5; letter-spacing: .01em;
+    margin-top: 0; font-size: 15px; font-weight: 300; line-height: 1.5; letter-spacing: .01em;
   }
   .local {
     margin-top: 6px; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; font-weight: 400;
@@ -58,10 +59,10 @@
 </style>
 </head>
 <body>
+<header class="topo"><img src="assets/forma-vertical-creme.png" alt="Forma Ambientes Personalizados"></header>
 <main class="page">
 
-  <img class="avatar" src="../instagram/perfil/avatar-final.png" alt="Forma">
-
+  
   <p class="assinatura">Excelência que se vê.<br>Cuidado que se sente.</p>
   <p class="local">Primavera do Leste · MT</p>
 

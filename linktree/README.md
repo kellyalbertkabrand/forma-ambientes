@@ -6,6 +6,11 @@ Página de links da bio do Instagram. A referência de linguagem é a do Fasano:
 - `previa-linktree-completo.png`: página inteira
 - `previa-linktree-tela.png`: primeira tela, como aparece ao abrir o link
 
+## Layout em duas partes
+
+- **Topo escuro:** a mesma foto desfocada do avatar (gavetas verdes com 75% de preto, em `assets/topo-fundo.jpg`) e o logo vertical creme oficial por cima. Conecta a página ao avatar do Instagram.
+- **Parte creme:** assinatura, localização e os links.
+
 ## Estrutura (em ordem de prioridade)
 
 1. **Traga seu projeto para a FORMA**: botão preto, a ação principal e continuação do CTA da bio
