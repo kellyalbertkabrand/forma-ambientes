@@ -71,3 +71,12 @@ Foto da Forma desfocada ao fundo, com uma camada de escurecimento ou de clareame
 | `perfil/perfil-blur-cozinha-clara.png` | Cozinha com ilha, clareado em creme | Preto |
 
 Comparativo: `previa-avatar-blur-opcoes.png`. Mockups completos em `mockup/perfil-forma-avatar-blur-*.png`.
+
+### Escolhida: verde com escurecimento mais forte
+
+| Arquivo | Escurecimento |
+|---|---|
+| `perfil/perfil-blur-verde-escuro.png` | 62% preto |
+| `perfil/perfil-blur-verde-mais-escuro.png` | 75% preto |
+
+Comparativo: `previa-avatar-verde-escuro.png`.
