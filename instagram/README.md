@@ -58,3 +58,16 @@ Para ver o resultado: `previa-perfil-destaques-creme.png` e `previa-perfil-desta
 1. Envie os PNGs para o celular (AirDrop, WhatsApp como documento ou Google Drive).
 2. No perfil, segure o destaque e toque em **Editar destaque** e depois em **Editar capa**.
 3. Toque no ícone de galeria, escolha a imagem e centralize no círculo.
+
+## Avatar com foto desfocada (opção)
+
+Foto da Forma desfocada ao fundo, com uma camada de escurecimento ou de clareamento e o logo vertical oficial por cima.
+
+| Arquivo | Fundo | Logo |
+|---|---|---|
+| `perfil/perfil-blur-verde.png` | Gavetas verdes com puxadores dourados, escurecido | Creme |
+| `perfil/perfil-blur-madeira.png` | Showroom com o painel iluminado, escurecido | Creme |
+| `perfil/perfil-blur-cozinha.png` | Cozinha com ilha, escurecido | Creme |
+| `perfil/perfil-blur-cozinha-clara.png` | Cozinha com ilha, clareado em creme | Preto |
+
+Comparativo: `previa-avatar-blur-opcoes.png`. Mockups completos em `mockup/perfil-forma-avatar-blur-*.png`.
