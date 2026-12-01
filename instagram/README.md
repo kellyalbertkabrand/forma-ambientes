@@ -80,3 +80,5 @@ Comparativo: `previa-avatar-blur-opcoes.png`. Mockups completos em `mockup/perfi
 | `perfil/perfil-blur-verde-mais-escuro.png` | 75% preto |
 
 Comparativo: `previa-avatar-verde-escuro.png`.
+
+**Versão final aprovada:** `perfil/avatar-final.png` (verde desfocado, 75% preto). Layout completo em `mockup/perfil-forma-layout-final.png`.
