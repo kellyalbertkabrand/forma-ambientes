@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; background: #F5F1E5; color: #000; font-family: 'Jost', sans-serif; font-weight: 300; position: relative; overflow: hidden; }
+  .texto { position: absolute; left: 120px; top: 120px; width: 440px; }
+  .eyebrow { font-size: 15px; letter-spacing: .34em; text-transform: uppercase; font-weight: 400; }
+  .tag { display: inline-block; border: 1px solid #000; padding: 8px 14px; margin-bottom: 30px; }
+  h1 { font-size: 50px; line-height: 1.1; font-weight: 300; margin-bottom: 54px; }
+  ol { list-style: none; counter-reset: n; }
+  li { counter-increment: n; position: relative; padding: 0 0 0 52px; margin-bottom: 26px; font-size: 20px; line-height: 1.45; }
+  li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-size: 14px; letter-spacing: .14em; font-weight: 500; }
+  .telas { position: absolute; left: 640px; top: 150px; display: flex; gap: 34px; }
+  .telas figure { width: 364px; }
+  .telas img { width: 364px; height: 659px; object-fit: cover; object-position: top; border-radius: 28px; border: 8px solid #000; display: block; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
+  .telas figcaption { margin-top: 22px; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; text-align: center; opacity: .6; font-weight: 400; }
+  .rodape { position: absolute; left: 120px; right: 120px; bottom: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; font-weight: 400; }
+  .rodape span { opacity: .55; }
+  .rodape img { height: 30px; opacity: 1; }
+</style></head>
+<body>
+  <div class="texto">
+    <p class="eyebrow tag">Antes · site atual</p>
+    <h1>O site de hoje não acompanha a marca.</h1>
+    <ol>
+      <li>Mensagem de erro do sistema aparece no topo da página, à vista de todo visitante.</li>
+      <li>Logotipo antigo, diferente da nova identidade.</li>
+      <li>Título repetido e cortado: “Transforme seu espaço Transforme…”.</li>
+      <li>Botão de WhatsApp sobre o texto principal.</li>
+      <li>Abertura sem chamada clara para o cliente agir.</li>
+    </ol>
+  </div>
+  <div class="telas">
+    <figure><img src="antes/site-atual-1-recorte.png"><figcaption>Abertura</figcaption></figure>
+    <figure><img src="antes/site-atual-2-recorte.png"><figcaption>Abertura · troca de imagem</figcaption></figure>
+    <figure><img src="antes/site-atual-3-recorte.png"><figcaption>Erro na página</figcaption></figure>
+  </div>
+  <div class="rodape"><img src="../logos/principal/forma-horizontal-preto.png"><span>formaambientes.com.br</span></div>
+</body></html>

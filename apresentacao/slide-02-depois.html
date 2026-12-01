@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; background: #F5F1E5; color: #000; font-family: 'Jost', sans-serif; font-weight: 300; position: relative; overflow: hidden; }
+  .texto { position: absolute; left: 120px; top: 120px; width: 440px; }
+  .eyebrow { font-size: 15px; letter-spacing: .34em; text-transform: uppercase; font-weight: 400; }
+  .tag { display: inline-block; background: #000; color: #F5F1E5; padding: 9px 15px; margin-bottom: 30px; }
+  h1 { font-size: 50px; line-height: 1.1; font-weight: 300; margin-bottom: 54px; }
+  ol { list-style: none; counter-reset: n; }
+  li { counter-increment: n; position: relative; padding: 0 0 0 52px; margin-bottom: 26px; font-size: 20px; line-height: 1.45; }
+  li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-size: 14px; letter-spacing: .14em; font-weight: 500; }
+
+  /* Janela do navegador: tela em x640 y194, 1160x725 */
+  .janela { position: absolute; left: 640px; top: 150px; width: 1160px; height: 769px; border-radius: 14px 14px 6px 6px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,.22); background: #000; }
+  .barra { height: 44px; background: #E6E1D3; display: flex; align-items: center; padding: 0 18px; gap: 8px; }
+  .barra i { width: 12px; height: 12px; border-radius: 50%; background: #C9C3B3; display: block; }
+  .url { margin-left: 22px; flex: 1; max-width: 520px; height: 26px; border-radius: 13px; background: #F5F1E5; font-size: 13px; letter-spacing: .04em; display: flex; align-items: center; padding-left: 16px; color: #555; font-weight: 400; }
+
+  /* Celular: tela em x1560 y370, 300x649 */
+  .sombra-cel { position: absolute; left: 1548px; top: 358px; width: 324px; height: 673px; border-radius: 52px; box-shadow: 0 40px 70px rgba(0,0,0,.3); background: #000; }
+
+  .rodape { position: absolute; left: 120px; bottom: 56px; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; font-weight: 400; }
+  .rodape span { opacity: .55; }
+  .rodape img { height: 30px; display: block; }
+
+  /* Camada de cima: só a moldura do celular, para arredondar a tela */
+  .moldura { position: absolute; left: 0; top: 0; display: none; }
+  body.topo { background: transparent; }
+  body.topo > *:not(.moldura) { display: none; }
+  body.topo .moldura { display: block; }
+</style></head>
+<body>
+  <div class="texto">
+    <p class="eyebrow tag">Depois · nova home</p>
+    <h1>Uma home à altura da marca.</h1>
+    <ol>
+      <li>Vídeo em loop na abertura, com os ambientes da Forma.</li>
+      <li>Nova identidade visual aplicada.</li>
+      <li>Chamada principal clara: “Traga seu projeto”.</li>
+      <li>A indústria própria como diferencial.</li>
+      <li>Pensada primeiro para o celular.</li>
+    </ol>
+  </div>
+  <div class="janela"><div class="barra"><i></i><i></i><i></i><div class="url">formaambientes.com.br</div></div></div>
+  <div class="sombra-cel"></div>
+  <div class="rodape"><img src="../logos/principal/forma-horizontal-preto.png"></div>
+
+  <svg class="moldura" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <path fill="#000" fill-rule="evenodd" d="
+      M1600 358 H1820 A52 52 0 0 1 1872 410 V979 A52 52 0 0 1 1820 1031 H1600 A52 52 0 0 1 1548 979 V410 A52 52 0 0 1 1600 358 Z
+      M1600 370 H1820 A40 40 0 0 1 1860 410 V979 A40 40 0 0 1 1820 1019 H1600 A40 40 0 0 1 1560 979 V410 A40 40 0 0 1 1600 370 Z"/>
+  </svg>
+  <script>if (location.hash === '#topo') document.body.classList.add('topo');</script>
+</body></html>
